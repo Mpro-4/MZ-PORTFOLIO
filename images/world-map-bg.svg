@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" aria-hidden="true">
+  <defs>
+    <filter id="wm-soft" x="-8%" y="-8%" width="116%" height="116%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2.2"/>
+    </filter>
+  </defs>
+  <g filter="url(#wm-soft)" fill="rgba(101,16,54,0.2)">
+    <path d="M265 42 L352 28 L368 88 L318 102 L278 78 Z"/>
+    <path d="M92 95 L198 72 L238 118 L252 198 L218 248 L142 232 L88 168 Z"/>
+    <path d="M168 268 L258 252 L282 312 L268 418 L228 448 L188 392 L162 318 Z"/>
+    <path d="M398 88 L478 78 L498 132 L472 162 L418 148 Z"/>
+    <path d="M422 168 L508 152 L528 268 L498 392 L442 412 L402 328 L412 228 Z"/>
+    <path d="M508 72 L698 48 L792 108 L838 198 L812 288 L722 312 L588 268 L522 188 Z"/>
+    <path d="M748 312 L832 302 L858 352 L822 388 L762 382 Z"/>
+    <path d="M618 388 L702 378 L728 432 L688 468 L628 452 Z"/>
+  </g>
+</svg>
