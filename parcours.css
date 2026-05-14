@@ -1,0 +1,243 @@
+/* parcours.css - version corrigée */
+:root{
+    --bordeaux: #651036;
+    --bordeaux-dark: #4b0828;
+    --muted: #6b6b6b;
+
+    /* réglages timeline */
+    --meta-col: 120px;   /* largeur de la colonne date (ajuste si besoin) */
+    --dot-size: 12px;    /* diamètre du point */
+    --card-radius: 20px;
+}
+
+/* reset utile */
+*{box-sizing: border-box}
+
+/* Page layout */
+.parcours-page {
+    width: min(1050px, calc(100% - 30px));
+    margin: auto;
+    padding-top: 155px;
+}
+
+.parcours-hero {
+    max-width: 780px;
+    margin-bottom: 60px;
+}
+
+.page-label {
+    margin-bottom: 14px;
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.parcours-hero h1 {
+    color: var(--bordeaux-dark);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(44px, 6.5vw, 72px);
+    line-height: .95;
+    margin: 0;
+}
+
+.parcours-hero p {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* TIMELINE container */
+.timeline-section {
+    margin-bottom: 80px;
+}
+
+.timeline {
+    position: relative;
+    display: grid;
+    gap: 28px;
+    /* ensure stacking context for pseudo elements */
+}
+
+/* vertical line centered on the gap between meta and card */
+.timeline::before{
+    content: "";
+    position: absolute;
+    left: var(--meta-col);
+    transform: translateX(-50%);
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(101, 16, 54, .25),
+        transparent
+    );
+    z-index: 0;
+}
+
+/* each timeline item: left = date column, right = card */
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--meta-col) 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+/* dot aligned exactly at same left as the vertical line */
+.timeline-item::before{
+    content: "";
+    position: absolute;
+    left: var(--meta-col);
+    transform: translateX(-50%);
+    top: 30px; /* adjust vertical offset if needed */
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: 50%;
+    background: var(--bordeaux);
+    box-shadow: 0 0 18px rgba(101, 16, 54, .35);
+    z-index: 2;
+}
+
+/* DATE column styling - right aligned to avoid overlap with dot */
+.date {
+    display: block;
+    text-align: right;
+    padding-right: calc(var(--dot-size) + 10px); /* space between text and dot */
+    color: var(--bordeaux);
+    font-size: 13px;
+    font-weight: 900;
+    margin-top: 22px;
+    line-height: 1;
+}
+
+/* CARD (content) */
+.timeline-card{
+    padding: 22px 26px;
+    border-radius: var(--card-radius);
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(101,16,54,0.08);
+    box-shadow: 0 14px 30px rgba(101,16,54,0.05);
+    transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+    position: relative;
+    z-index: 1;
+}
+
+/* Header inside card: logo + title */
+.card-header{
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+/* logo inside card */
+.card-logo{
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.9);
+    padding: 6px;
+    box-shadow: 0 8px 20px rgba(101,16,54,0.06);
+    flex: 0 0 auto;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.card-logo:hover{
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 18px 36px rgba(101,16,54,0.09);
+}
+
+/* title area */
+.card-title h2{
+    margin: 0 0 4px 0;
+    color: var(--bordeaux-dark);
+    font-size: 20px;
+}
+
+.card-title h3{
+    margin: 0;
+    color: var(--bordeaux);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* body text / tags */
+.timeline-card p{
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+.tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.tags span{
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(101, 16, 54, .08);
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* hover effect on card */
+.timeline-card:hover{
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.92);
+    border-color: rgba(101,16,54,0.16);
+    box-shadow:
+        0 28px 50px rgba(101, 16, 54, .10),
+        0 0 18px rgba(242, 214, 223, .05);
+}
+
+/* RESPONSIVE adjustments */
+@media (max-width: 900px){
+    :root { --meta-col: 110px; }
+    .card-logo { width: 64px; height: 64px; padding: 5px; }
+}
+
+@media (max-width: 700px){
+    /* timeline becomes single column */
+    :root { --meta-col: 20px; } /* line near the left edge */
+    .timeline::before{
+        left: var(--meta-col);
+        transform: none;
+    }
+    .timeline-item{
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-left: 28px;
+    }
+    .timeline-item::before{
+        left: 8px;
+        transform: none;
+        top: 30px;
+    }
+    .date{
+        text-align: left;
+        padding-right: 0;
+        margin-top: 0;
+        font-weight: 800;
+        color: var(--bordeaux);
+    }
+    /* smaller logos on mobile */
+    .card-logo{
+        width: 52px;
+        height: 52px;
+        padding: 4px;
+    }
+    .timeline-card{
+        padding: 16px 18px;
+        border-radius: 14px;
+    }
+}

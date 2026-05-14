@@ -1,0 +1,344 @@
+.profil-page {
+    width: min(1120px, calc(100% - 30px));
+    margin: auto;
+    padding-top: 155px;
+}
+
+.profil-hero {
+    max-width: 820px;
+    margin-bottom: 58px;
+}
+
+.page-label {
+    margin-bottom: 14px;
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.profil-hero h1 {
+    color: var(--bordeaux-dark);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(54px, 7vw, 92px);
+    line-height: .95;
+}
+
+.profil-intro {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.profil-intro strong {
+    color: var(--bordeaux);
+}
+
+.formation-section {
+    margin-bottom: 58px;
+}
+
+.formation-card {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 26px;
+    align-items: center;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,.68), rgba(242,214,223,.45));
+    border: 1px solid rgba(101, 16, 54, .1);
+    box-shadow: 0 18px 40px rgba(101, 16, 54, .06);
+}
+
+.year {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(101, 16, 54, .1);
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.formation-card h2 {
+    margin-bottom: 12px;
+    color: var(--bordeaux-dark);
+    font-size: 30px;
+}
+
+.formation-card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.formation-list {
+    display: grid;
+    gap: 11px;
+}
+
+.formation-list span {
+    padding: 13px 15px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .65);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.section-title {
+    margin-bottom: 24px;
+}
+
+.section-title h2 {
+    color: var(--bordeaux-dark);
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.1;
+}
+
+.skills-section {
+    margin-bottom: 58px;
+}
+
+.skills-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.skill-mini {
+    min-height: 102px;
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .58);
+    border: 1px solid rgba(101, 16, 54, .1);
+    box-shadow: 0 12px 25px rgba(101, 16, 54, .055);
+    transition: .25s ease;
+}
+
+.skill-mini span {
+    color: var(--bordeaux);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: .06em;
+}
+
+.skill-mini p {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.skill-mini:hover {
+    transform: translateY(-6px);
+    border-color: rgba(101, 16, 54, .34);
+    background: rgba(255, 255, 255, .86);
+    box-shadow:
+        0 18px 32px rgba(101, 16, 54, .13),
+        0 0 22px rgba(242, 214, 223, .9);
+}
+
+.tools-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.tool-line {
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .52);
+    border: 1px solid rgba(101, 16, 54, .09);
+    transition: .25s ease;
+}
+
+.tool-line:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, .78);
+    box-shadow:
+        0 14px 28px rgba(101, 16, 54, .1),
+        0 0 18px rgba(242, 214, 223, .75);
+}
+
+.tool-line strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--bordeaux);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.tool-line p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.cv-section {
+    margin-bottom: 24px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(255,255,255,.65), rgba(242,214,223,.5));
+    border: 1px solid rgba(101, 16, 54, .1);
+}
+
+.cv-section h2 {
+    margin-bottom: 10px;
+    color: var(--bordeaux-dark);
+    font-size: 30px;
+}
+
+.cv-section p {
+    color: var(--muted);
+}
+
+.cv-btn {
+    border: none;
+    padding: 15px 24px;
+    border-radius: 35px;
+    background: var(--bordeaux);
+    color: var(--cream);
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.cv-btn:hover {
+    transform: translateY(-3px);
+    background: var(--bordeaux-dark);
+    box-shadow: 0 0 24px rgba(101, 16, 54, .28);
+}
+
+.cv-viewer {
+    display: none;
+    margin-bottom: 70px;
+}
+
+.cv-viewer.show {
+    display: block;
+}
+
+.cv-card {
+    padding: 34px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, .68);
+    border: 1px solid rgba(101, 16, 54, .1);
+    box-shadow: 0 18px 40px rgba(101, 16, 54, .08);
+}
+
+.cv-card span {
+    color: var(--bordeaux);
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: .12em;
+}
+
+.cv-card h3 {
+    margin: 12px 0 10px;
+    color: var(--bordeaux-dark);
+    font-size: 24px;
+}
+
+.cv-card p {
+    max-width: 520px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.cv-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.cv-actions a {
+    padding: 13px 21px;
+    border-radius: 32px;
+    font-weight: 800;
+}
+
+.cv-actions a:first-child {
+    background: var(--bordeaux);
+    color: var(--cream);
+}
+
+.cv-actions a:last-child {
+    background: var(--white);
+    color: var(--bordeaux);
+    border: 1px solid rgba(101, 16, 54, .14);
+}
+
+@media (max-width: 1050px) {
+    .skills-mini-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tools-block {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .formation-card {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cv-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 560px) {
+    .profil-page {
+        padding-top: 135px;
+    }
+
+    .profil-hero h1 {
+        font-size: 54px;
+    }
+
+    .profil-intro {
+        font-size: 16px;
+    }
+
+    .formation-card,
+    .cv-section,
+    .cv-card {
+        padding: 24px;
+    }
+
+    .skills-mini-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skill-mini {
+        min-height: 95px;
+    }
+
+    .cv-actions {
+        flex-direction: column;
+    }
+
+    .cv-actions a {
+        text-align: center;
+    }
+}
