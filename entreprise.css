@@ -1,0 +1,467 @@
+:root {
+    --wanaka: #2f8f46;
+    --wanaka-dark: #1f6530;
+    --wanaka-soft: rgba(47, 143, 70, .20);
+    --wanaka-bg: rgba(47, 143, 70, .09);
+    --wanaka-glow: rgba(47, 143, 70, .38);
+
+    --ids: #1677b8;
+    --ids-dark: #0d4f7c;
+    --ids-soft: rgba(22, 119, 184, .20);
+    --ids-bg: rgba(22, 119, 184, .09);
+    --ids-glow: rgba(22, 119, 184, .38);
+
+    --reg: #d8a100;
+    --reg-dark: #9c7400;
+    --reg-soft: rgba(216, 161, 0, .24);
+    --reg-bg: rgba(216, 161, 0, .11);
+    --reg-glow: rgba(216, 161, 0, .42);
+}
+
+.entreprise-page {
+    width: min(1120px, calc(100% - 30px));
+    margin: auto;
+    padding-top: 155px;
+}
+
+.entreprise-hero {
+    max-width: 830px;
+    margin-bottom: 58px;
+}
+
+.page-label {
+    margin-bottom: 14px;
+    color: var(--bordeaux);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.entreprise-hero h1 {
+    color: var(--bordeaux-dark);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(54px, 7vw, 90px);
+    line-height: .95;
+}
+
+.entreprise-hero p {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.companies-wrapper {
+    display: grid;
+    gap: 30px;
+    margin-bottom: 70px;
+}
+
+.enterprise-card {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 34px 34px 44px;
+    border-radius: 32px;
+    background: rgba(255, 255, 255, .66);
+    border: 1px solid rgba(101, 16, 54, .10);
+    box-shadow: 0 18px 40px rgba(101, 16, 54, .06);
+    transition: .3s ease;
+}
+
+.card-color-line {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 10px;
+    height: 100%;
+}
+
+.wanaka-card {
+    background:
+        radial-gradient(circle at top right, var(--wanaka-soft), transparent 34%),
+        linear-gradient(135deg, rgba(255, 255, 255, .78), var(--wanaka-bg));
+}
+
+.ids-card {
+    background:
+        radial-gradient(circle at top right, var(--ids-soft), transparent 34%),
+        linear-gradient(135deg, rgba(255, 255, 255, .78), var(--ids-bg));
+}
+
+.reg-card {
+    background:
+        radial-gradient(circle at top right, var(--reg-soft), transparent 34%),
+        linear-gradient(135deg, rgba(255, 255, 255, .80), var(--reg-bg));
+}
+
+.wanaka-card .card-color-line {
+    background: linear-gradient(to bottom, var(--wanaka), var(--wanaka-dark));
+}
+
+.ids-card .card-color-line {
+    background: linear-gradient(to bottom, var(--ids), var(--ids-dark));
+}
+
+.reg-card .card-color-line {
+    background: linear-gradient(to bottom, var(--reg), var(--reg-dark));
+}
+
+.enterprise-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(101, 16, 54, .032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(101, 16, 54, .032) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity: .34;
+    pointer-events: none;
+}
+
+.enterprise-card:hover {
+    transform: translateY(-7px);
+}
+
+.wanaka-card:hover {
+    border-color: rgba(47, 143, 70, .42);
+    box-shadow:
+        0 24px 48px rgba(47, 143, 70, .20),
+        0 0 30px var(--wanaka-glow);
+}
+
+.ids-card:hover {
+    border-color: rgba(22, 119, 184, .42);
+    box-shadow:
+        0 24px 48px rgba(22, 119, 184, .20),
+        0 0 30px var(--ids-glow);
+}
+
+.reg-card:hover {
+    border-color: rgba(216, 161, 0, .45);
+    box-shadow:
+        0 24px 48px rgba(216, 161, 0, .22),
+        0 0 30px var(--reg-glow);
+}
+
+.enterprise-head,
+.enterprise-body {
+    position: relative;
+    z-index: 1;
+}
+
+.enterprise-head {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 26px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo-box {
+    width: 112px;
+    height: 112px;
+    display: grid;
+    place-items: center;
+    padding: 15px;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .82);
+    border: 1px solid rgba(255, 255, 255, .7);
+    box-shadow:
+        inset 0 0 24px rgba(255, 255, 255, .95),
+        0 12px 26px rgba(0, 0, 0, .05);
+}
+
+.wanaka-card .logo-box {
+    border-color: rgba(47, 143, 70, .25);
+}
+
+.ids-card .logo-box {
+    border-color: rgba(22, 119, 184, .25);
+}
+
+.reg-card .logo-box {
+    border-color: rgba(216, 161, 0, .32);
+}
+
+.logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Bloc sans logo pour Réseau Étudiant */
+.reg-initials {
+    background:
+        linear-gradient(135deg, rgba(216, 161, 0, .32), rgba(255, 255, 255, .9));
+    border-color: rgba(216, 161, 0, .5);
+}
+
+.reg-initials span {
+    color: var(--reg-dark);
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: .04em;
+}
+
+.period {
+    display: inline-block;
+    margin-bottom: 11px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.wanaka-card .period {
+    background: var(--wanaka-soft);
+    color: var(--wanaka-dark);
+}
+
+.ids-card .period {
+    background: var(--ids-soft);
+    color: var(--ids-dark);
+}
+
+.reg-card .period {
+    background: var(--reg-soft);
+    color: var(--reg-dark);
+}
+
+.enterprise-card h2 {
+    margin-bottom: 7px;
+    color: var(--bordeaux-dark);
+    font-size: clamp(28px, 4vw, 42px);
+}
+
+.enterprise-title p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.enterprise-body {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 18px;
+}
+
+.role-box,
+.mission-box {
+    padding: 24px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .64);
+    border: 1px solid rgba(255, 255, 255, .65);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .035);
+}
+
+.wanaka-card .role-box,
+.wanaka-card .mission-box {
+    border-color: rgba(47, 143, 70, .18);
+}
+
+.ids-card .role-box,
+.ids-card .mission-box {
+    border-color: rgba(22, 119, 184, .18);
+}
+
+.reg-card .role-box,
+.reg-card .mission-box {
+    border-color: rgba(216, 161, 0, .22);
+}
+
+.role-box span,
+.mission-box span {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.wanaka-card .role-box span,
+.wanaka-card .mission-box span {
+    color: var(--wanaka-dark);
+}
+
+.ids-card .role-box span,
+.ids-card .mission-box span {
+    color: var(--ids-dark);
+}
+
+.reg-card .role-box span,
+.reg-card .mission-box span {
+    color: var(--reg-dark);
+}
+
+.role-box h3 {
+    margin-bottom: 12px;
+    color: var(--bordeaux-dark);
+    font-size: 22px;
+}
+
+.role-box p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.mission-box ul {
+    display: grid;
+    gap: 11px;
+    list-style: none;
+}
+
+.mission-box li {
+    position: relative;
+    padding-left: 19px;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.mission-box li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .58em;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.wanaka-card .mission-box li::before {
+    background: var(--wanaka);
+    box-shadow: 0 0 12px var(--wanaka-glow);
+}
+
+.ids-card .mission-box li::before {
+    background: var(--ids);
+    box-shadow: 0 0 12px var(--ids-glow);
+}
+
+.reg-card .mission-box li::before {
+    background: var(--reg);
+    box-shadow: 0 0 12px var(--reg-glow);
+}
+
+.enterprise-card-actions {
+    position: relative;
+    z-index: 1;
+    margin: 26px 0 0;
+    padding: 0;
+}
+
+.btn-rapport {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-decoration: none;
+    border: 2px solid transparent;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.btn-rapport:hover {
+    transform: translateY(-2px);
+}
+
+.btn-rapport:focus-visible {
+    outline: 2px solid var(--bordeaux);
+    outline-offset: 3px;
+}
+
+.wanaka-card .btn-rapport {
+    color: #fff;
+    background: linear-gradient(135deg, var(--wanaka), var(--wanaka-dark));
+    border-color: rgba(47, 143, 70, .35);
+    box-shadow: 0 10px 24px rgba(47, 143, 70, .28);
+}
+
+.wanaka-card .btn-rapport:hover {
+    box-shadow: 0 14px 32px rgba(47, 143, 70, .38);
+}
+
+.ids-card .btn-rapport {
+    color: #fff;
+    background: linear-gradient(135deg, var(--ids), var(--ids-dark));
+    border-color: rgba(22, 119, 184, .35);
+    box-shadow: 0 10px 24px rgba(22, 119, 184, .28);
+}
+
+.ids-card .btn-rapport:hover {
+    box-shadow: 0 14px 32px rgba(22, 119, 184, .38);
+}
+
+.reg-card .btn-rapport {
+    color: var(--reg-dark);
+    background: linear-gradient(135deg, #fff8e6, rgba(255, 255, 255, .95));
+    border-color: rgba(216, 161, 0, .45);
+    box-shadow: 0 10px 24px rgba(216, 161, 0, .18);
+}
+
+.reg-card .btn-rapport:hover {
+    background: linear-gradient(135deg, #fff3d4, #fff);
+    box-shadow: 0 14px 32px rgba(216, 161, 0, .28);
+}
+
+.experience-note {
+    margin-bottom: 80px;
+}
+
+.note-card {
+    padding: 32px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(255,255,255,.68), rgba(242,214,223,.42));
+    border: 1px solid rgba(101, 16, 54, .1);
+    box-shadow: 0 18px 40px rgba(101, 16, 54, .06);
+}
+
+.note-card h2 {
+    margin-bottom: 14px;
+    color: var(--bordeaux-dark);
+    font-size: 31px;
+}
+
+.note-card p {
+    max-width: 820px;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+@media (max-width: 760px) {
+    .entreprise-page {
+        padding-top: 135px;
+    }
+
+    .enterprise-card {
+        padding: 28px 22px 28px 30px;
+    }
+
+    .enterprise-head,
+    .enterprise-body {
+        grid-template-columns: 1fr;
+    }
+
+    .logo-box {
+        width: 95px;
+        height: 95px;
+    }
+
+    .note-card {
+        padding: 24px;
+    }
+
+    .enterprise-card-actions {
+        margin-top: 22px;
+    }
+
+    .btn-rapport {
+        width: 100%;
+    }
+}

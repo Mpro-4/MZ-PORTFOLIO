@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Contact | Manel Zerouali Chakir</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="contact.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">PORTFOLIO</a>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+
+            <ul class="menu" id="menu">
+                <li><a href="profil.html">Profil</a></li>
+                <li><a href="parcours.html">Parcours</a></li>
+                <li><a href="entreprise.html">Entreprise</a></li>
+                <li><a href="realisations.html">Réalisations</a></li>
+                <li><a href="contact.html" class="contact active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-page">
+
+        <section class="contact-hero">
+            <p class="page-label">Contact</p>
+
+            <h1>Me contacter</h1>
+
+            <p>
+                Pour échanger autour d’un projet, d’une opportunité professionnelle
+                ou d’une question liée à la géomatique.
+            </p>
+        </section>
+
+        <section class="contact-layout">
+
+            <div class="contact-info">
+                <div class="info-card main-info">
+                    <span class="info-label">Coordonnées</span>
+
+                    <h2>Restons en contact</h2>
+
+                    <p>
+                        Pour toute question, opportunité professionnelle ou échange autour
+                        de la cartographie, des SIG et de l’analyse spatiale, vous pouvez
+                        me contacter directement.
+                    </p>
+
+                    <div class="contact-details">
+                        <a href="mailto:manel.zerouali.pro@gmail.com" class="detail-link">
+                            <span class="detail-icon">✉</span>
+                            <span>manel.zerouali.pro@gmail.com</span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/manelzerouali/" target="_blank" class="detail-link" rel="noreferrer">
+                            <span class="detail-icon">in</span>
+                            <span>LinkedIn</span>
+                        </a>
+
+                        <div class="detail-link">
+                            <span class="detail-icon">⌖</span>
+                            <span>Île-de-France, France</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/xzdoldjv" method="POST" novalidate>
+                <!-- champ caché utile pour avoir un sujet clair dans le mail -->
+                <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio de Manel">
+
+                <div class="form-head">
+                    <span class="info-label">Message</span>
+                    <h2>Envoyer un message</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Nom complet</label>
+                    <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Adresse mail</label>
+                    <input type="email" id="email" name="email" placeholder="votre.email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Sujet</label>
+                    <input type="text" id="subject" name="subject" placeholder="Sujet du message" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="7" placeholder="Écrivez votre message..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="send-btn">
+                    Envoyer le message
+                </button>
+
+                <p class="form-status" id="formStatus" aria-live="polite"></p>
+
+                <p class="form-note">
+                    Votre message sera envoyé directement via le formulaire de contact.
+                </p>
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="footer-simple">
+        <p>© 2026 Manel Zerouali  · Tous droits réservés</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="contact.js"></script>
+</body>
+
+</html>
